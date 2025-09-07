@@ -73,7 +73,7 @@ function App() {
   // Initialize app data after auth
   const initializeAppData = () => {
     // Initialize socket connection
-    const newSocket = io('http://localhost:8000', {
+    const newSocket = io('https://budget-backend-1-eguh.onrender.com', {
       autoConnect: false
     });
     
@@ -151,7 +151,7 @@ function App() {
     setError(null);
     
     try {
-      const response = await fetch('http://localhost:8000/api/dashboard/summary');
+      const response = await fetch('https://budget-backend-1-eguh.onrender.com/api/dashboard/summary');
       if (!response.ok) {
         throw new Error('Failed to fetch dashboard data');
       }
@@ -184,7 +184,7 @@ function App() {
         {
           id: Date.now(),
           type: 'error',
-          message: `Error loading dashboard: ${err.message}`,
+          message: `Error loading dashboard: ${err.message} Please upload expense data to get started` ,
           timestamp: new Date()
         }
       ]);
@@ -199,9 +199,9 @@ function App() {
     setError(null);
     
     try {
-      const response = await fetch('http://localhost:8000/api/allocations/smart?days=30');
+      const response = await fetch('https://budget-backend-1-eguh.onrender.com/api/allocations/smart?days=30');
       if (!response.ok) {
-        throw new Error('Failed to fetch allocation data');
+        throw new Error('Failed to fetch allocation data UPLOAD CSV FIRST');
       }
       
       const data = await response.json();
@@ -248,7 +248,7 @@ function App() {
     });
 
     try {
-      const response = await fetch(`http://localhost:8000/api/expenses/filter?${params}`);
+      const response = await fetch(`https://budget-backend-1-eguh.onrender.com/api/expenses/filter?${params}`);
       if (!response.ok) {
         throw new Error('Failed to fetch expenses');
       }
@@ -289,7 +289,7 @@ function App() {
     
     try {
       // First, get the filtered data from the expenses/filter endpoint
-      const filterResponse = await fetch('http://localhost:8000/api/expenses/filter');
+      const filterResponse = await fetch('https://budget-backend-1-eguh.onrender.com/api/expenses/filter');
       
       if (!filterResponse.ok) {
         const errorData = await filterResponse.json();
@@ -304,7 +304,7 @@ function App() {
       }
       
       // Send the filter data to the insights endpoint
-      const insightsResponse = await fetch('http://localhost:8000/api/predict/insights/spending_patterns', {
+      const insightsResponse = await fetch('https://budget-backend-1-eguh.onrender.com/api/predict/insights/spending_patterns', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -350,7 +350,7 @@ function App() {
   const handleSetBudget = async () => {
     if (tempBudget > 0) {
       try {
-        const response = await fetch('http://localhost:8000/api/budget/set', {
+        const response = await fetch('https://budget-backend-1-eguh.onrender.com/api/budget/set', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -417,7 +417,7 @@ function App() {
     try {
       setLoading(prev => ({ ...prev, expenses: true }));
       
-      const response = await fetch('http://localhost:8000/api/expenses/add', {
+      const response = await fetch('https://budget-backend-1-eguh.onrender.com/api/expenses/add', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -508,7 +508,7 @@ function App() {
     formData.append('file', file);
     
     try {
-      const response = await fetch('http://localhost:8000/api/upload', {
+      const response = await fetch('https://budget-backend-1-eguh.onrender.com/api/upload', {
         method: 'POST',
         body: formData,
       });
